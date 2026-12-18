@@ -1,387 +1,376 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>Utku Umur Acikalin | Machine Learning &amp; AI for Science</title>
-<meta content="Utku Umur Acikalin is a Cornell Computer Science Ph.D. candidate working with Carla P. Gomes on AI for molecular discovery, weight reuse, and test-time compute." name="description"/>
-<meta content="#162c35" name="theme-color"/>
-<meta content="Utku Umur Acikalin | Machine Learning &amp; AI for Science" property="og:title"/>
-<meta content="Cornell CS Ph.D. research in AI for molecular discovery, weight reuse and test-time compute, neuro-symbolic reasoning, and large-scale scientific search: AIMe, GEMS, MoRE, and X2GNN." property="og:description"/>
-<meta content="website" property="og:type"/>
-<meta content="https://utkuumur.github.io/" property="og:url"/>
-<link href="https://utkuumur.github.io/" rel="canonical"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Utku Umur Acikalin · Cornell Computer Science</title>
+<meta name="description" content="Utku Umur Acikalin’s research in AI for scientific discovery, learned search, weight sharing and looped models at Cornell University.">
+<meta name="theme-color" content="#162e3b">
+<meta property="og:title" content="Utku Umur Acikalin | Machine Learning &amp; AI for Science">
+<meta property="og:description" content="Cornell CS Ph.D. research in AI for scientific discovery, learning to search and optimize, and weight sharing and looped models: AIMe, GEMS, X2GNN and MoRE.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://utkuumur.github.io/">
+<link rel="canonical" href="https://utkuumur.github.io/">
 <link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2210%22%20fill%3D%22%23162c35%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2245%22%20text-anchor%3D%22middle%22%20font-family%3D%22Georgia%2Cserif%22%20font-size%3D%2243%22%20fill%3D%22%23fafbf8%22%3EU%3C/text%3E%3C/svg%3E%0A" rel="icon" type="image/svg+xml"/>
-<style>:root {
-  --ink: #162c35;
-  --muted: #52666b;
-  --accent: #17665e;
-  --accent-dark: #0f4c46;
-  --paper: #fafbf8;
-  --white: #fff;
-  --line: #d3deda;
-  --soft: #edf3ef;
-  --serif: Georgia, 'Times New Roman', serif;
-  --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Utku Umur Acikalin","url":"https://utkuumur.github.io/","email":"mailto:uuacikalin@gmail.com","jobTitle":"Computer Science Ph.D. candidate","affiliation":{"@type":"CollegeOrUniversity","name":"Cornell University"},"sameAs":["https://github.com/utkuumur","https://scholar.google.com/citations?user=acAG2w4AAAAJ&hl=en","https://www.linkedin.com/in/uuacikalin","https://orcid.org/0000-0002-0381-8831"],"knowsAbout":["AI for scientific discovery","Molecular machine learning","Learning to search and optimize","Combinatorial optimization","Weight sharing","Mixture of experts","Looped models","Test-time compute","Mass spectrometry"]}</script>
+<style>*{box-sizing:border-box}
+:root{--paper:#fff;--ink:#162e3b;--body:#263d48;--sub:#516570;--link:#146c63;--line:#d9e2e4;--muted:#f2f8f6;--serif:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--science:#106e60;--search:#935116;--arch:#564d99;--nlp:#536473}
+html{scroll-padding-top:78px}body{margin:0;background:var(--paper);font:16px/1.57 var(--sans);color:var(--body);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.wrap{width:min(1000px,91%);margin:0 auto}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2,h3,b,strong{color:var(--ink)}
+a{color:var(--link);text-decoration:none;text-underline-offset:3px}a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+button,summary{cursor:pointer;color:var(--link);font:inherit}button{background:none;border:0;padding:0}
+.skip,.visually-hidden{position:absolute;left:-10000px}.skip:focus{top:4px;left:16px;z-index:9;background:white}
+header{position:sticky;top:0;background:#fffe;backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:5}
+nav,.navlinks,.bar,.social,.resumes,.cvlinks,.toolbar,.filters,.actions,footer,.dialog-head{display:flex;align-items:center;flex-wrap:wrap}
+nav,.bar,.toolbar,.resumes,footer,.dialog-head{justify-content:space-between}
+nav{min-height:55px;font-size:14px;padding:11px 0;gap:10px}
+.brand{font-size:15px;color:var(--ink);font-weight:650;letter-spacing:-.015em}
+.navlinks{gap:22px}.navlinks a{color:var(--sub)}.navlinks a:hover{color:var(--link)}
+.bio{padding:37px 0 0}
+.identity{display:grid;grid-template-columns:142px 1fr;gap:32px;align-items:center}
+.portrait{border-radius:50%;width:142px;height:142px;object-fit:cover;outline:1px solid #cbd8db;outline-offset:4px}
+h1{font:400 clamp(32px,4.1vw,49px)/1.1 var(--serif);letter-spacing:-.046em;margin-bottom:11px}
+.intro p{line-height:1.5;text-wrap:pretty}.intro p a{white-space:nowrap}
+.social{gap:5px 19px;margin-top:13px;font-size:14px;font-weight:520}
+.social a:first-child{color:var(--sub)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:14px 38px;margin-top:29px}
+.story p{text-wrap:pretty}
+.story p:first-child{grid-column:1/-1;font:400 21px/1.43 var(--serif);letter-spacing:-.014em;color:var(--ink)}
+.story p:first-child strong{font-weight:normal;color:var(--link);font-style:italic}
+.story a,.timeline a,.cvlinks a{font-weight:600}
+.resumes{margin-top:22px;padding:12px 15px 12px 16px;border-left:3px solid var(--link);background:var(--muted);font-size:14px;gap:6px 15px}
+.cvlinks{gap:6px 18px;font-size:13px}
+section+section{margin-top:31px}
+h2{font:400 28px/1.18 var(--serif);letter-spacing:-.029em}
+#news h2,#research h2,.bar,#background h2{border-bottom:1px solid var(--line);padding-bottom:9px;margin-bottom:12px}
+.timeline{list-style:none;padding:0;font-size:15px}
+.timeline li{display:grid;grid-template-columns:90px 1fr;gap:10px;margin-bottom:5px}
+time,.note,footer{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+time{padding-top:2px}.older-news summary{margin:7px 0 9px 100px;width:fit-content}
+summary{font-weight:550;font-size:14px}
+.science{--tone:var(--science)}.search{--tone:var(--search)}.arch{--tone:var(--arch)}.nlp{--tone:var(--nlp)}
+.map{--side:10%;display:grid;grid-template-columns:var(--side) repeat(6,1fr) var(--side);grid-template-rows:auto auto;padding:10px 0 4px}
+.node{grid-row:2;text-align:center;justify-self:center;padding:14px 0 3px;min-width:135px;position:relative}
+.node b{font:400 25px/1.25 var(--serif);letter-spacing:-.023em;display:block}
+.node span{color:var(--sub);font-size:13px}
+.node:before{position:absolute;content:"";width:10px;height:10px;top:0;left:50%;background:var(--ink);border:3px solid white;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--ink)}
+.node:hover{text-decoration:none}.node:hover b,.node:focus b{text-decoration:underline;text-underline-offset:4px;color:var(--link)}
+.edge{grid-row:1;align-self:stretch;display:flex;justify-content:center;align-items:flex-end;position:relative;text-align:center;font-size:14px;line-height:1.25;color:var(--tone);font-weight:630;padding:0 7px 22px}
+.edge:after{content:"";position:absolute;inset:auto 0 0;height:12px;border:1.8px solid currentColor;border-bottom:none;border-radius:10px 10px 0 0}
+.edge:is(:hover,:focus-visible):after{border-width:3px}
+.n0{grid-column:1/3}
+.n1{grid-column:3/5}.n2{grid-column:5/7}.n3{grid-column:7/9}
+.e0{grid-column:2/4}.e1{grid-column:4/6}.e2{grid-column:6/8}
+.node{z-index:1}.edge{z-index:0}.edge:hover span{text-decoration:underline;text-underline-offset:4px}
+.n0{justify-self:start;width:85.7143%}.n3{justify-self:end;width:85.7143%}
+.questions{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 30px;font-size:14.5px;line-height:1.5;color:var(--body)}.questions li{border-top:2px solid var(--tone);padding-top:9px;text-wrap:pretty}
+.bar{gap:7px 20px}.bar a{font-size:14px}
+.toolbar{gap:12px;margin:0 0 3px}
+.filters{gap:4px 20px}
+.filters button{font-size:13px;font-weight:560;line-height:1.65;padding:1px 0 4px;color:var(--tone,var(--ink));border-bottom:2px solid transparent}
+.filters button:is(:hover,[aria-pressed=true]){border-color:currentColor}
+.paper{display:grid;grid-template-columns:24% minmax(0,1fr);gap:28px;padding:24px 0;border-bottom:1px solid var(--line);align-items:start}
+.thumb{min-width:0;position:relative;display:block;align-self:start;margin:auto 0;cursor:zoom-in}
+.thumb img{display:block;width:100%;height:auto;object-fit:contain}
+.thumb span{display:block;position:absolute;inset:auto 0 -17px auto;color:var(--sub);font-size:14px;opacity:0}
+.thumb:is(:hover,:focus) span{opacity:1}
+.venue{font-size:13px;color:var(--link);font-weight:650;margin:0 0 3px}
+h3{font-size:18px;line-height:1.34;letter-spacing:-.021em;text-wrap:pretty}h3 a{color:inherit}
+.by{font-size:14px;color:var(--sub);margin-top:5px;line-height:1.5}
+.contribution{margin-top:8px;font-size:15px;line-height:1.48;text-wrap:pretty}
+.actions{gap:6px 16px;margin-top:9px;font-size:13px;font-weight:600}
+.summary-toggle{display:none;align-items:baseline;gap:7px;background:#edf4f3;color:#145f57;border-radius:3px;padding:3px 9px}
+.js .summary-toggle{display:flex}.summary-toggle:hover{background:#dbece8}
+.tags{display:flex;flex-wrap:wrap;gap:3px 16px;font-size:12px;color:var(--sub);margin-top:9px}
+.tags span{display:inline-flex;align-items:center;gap:6px;color:var(--tone)}.tags span:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.summary{font-size:15px;line-height:1.61;padding:2px 0 3px}
+.summary p{margin-top:11px;text-wrap:pretty}
+.zoom{display:block;cursor:zoom-in;margin-top:12px}.zoom img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:3px;padding:8px;background:#fff}.summary .figcap{font-size:13px;line-height:1.5;color:var(--sub);margin-top:7px}
+.paper:not(.short) .entry{grid-column:2}.paper.open .thumb{display:none}
+.paper.short .entry{display:contents}
+.paper.short{gap:5px 28px}.short .venue{grid-column:1;grid-row:1;margin-top:2px}.short :is(h3,.by,.actions,.summary,.tags){grid-column:2;margin-top:0}.short .actions{margin:5px 0 1px}.short .tags{margin-top:2px}
+.older summary{padding:16px 0}
+.pubs{list-style:none;margin:0;padding:0}.pub{padding:12px 0;border-bottom:1px solid var(--line)}.pub>*{display:block}.pub-title{font-weight:600;color:var(--ink)}.pub-authors,.pub-venue{font-size:13px;color:var(--sub)}.pub-venue{color:var(--link)}.pub .tags{margin-top:4px}
+#background p{font-size:15px;margin:10px 0;text-wrap:pretty}
+footer{border-top:1px solid var(--line);padding:16px 0 32px;margin-top:30px;gap:15px}
+dialog{width:min(1190px,96%);max-width:96vw;max-height:94dvh;border:0;padding:17px 24px;color:var(--body);border-radius:7px}
+dialog::backdrop{background:#102930b3}
+.dialog-head{margin-bottom:14px;font-size:15px;flex-wrap:nowrap;gap:20px}
+.dialog-head button{white-space:nowrap}
+dialog img{max-width:100%;max-height:68vh;display:block;margin:auto;object-fit:contain}
+figcaption{font-size:14px;margin:12px auto 2px;max-width:850px}
+@media(max-width:950px){.node{min-width:0}.node span{font-size:12px}.edge{padding-inline:12px;text-wrap:balance}.story{column-gap:26px}.toolbar .note{font-size:12px}.filters{gap:4px 13px}.paper{gap:18px}.paper.short{gap:5px 18px}.intro p{font-size:15px}.navlinks{gap:15px}}
+@media(max-width:740px){
+ html{scroll-padding-top:64px}
+ .brand{display:none}.navlinks a[href="#background"]{display:none}.wrap{width:calc(100% - 38px)}nav{padding:0;min-height:49px}.navlinks{gap:6px;width:100%;justify-content:space-between;font-size:13px}
+ .bio{padding-top:26px}.identity{grid-template-columns:100px 1fr;gap:20px}.portrait{width:100px;height:100px}
+ h1{font-size:32px;margin-bottom:7px}.intro p{font-size:14px}.social{font-size:13px;gap:5px 14px}
+ .questions{grid-template-columns:1fr;font-size:14px;gap:9px}.story{grid-template-columns:1fr;gap:11px;font-size:15px;margin-top:20px}.story p:first-child{font-size:19px}.resumes{font-size:13px;padding:10px 12px;gap:9px;margin-top:16px}.cvlinks{gap:6px 14px;font-size:12.5px}
+ section+section{margin-top:26px}h2{font-size:25px}
+ .timeline li{grid-template-columns:65px 1fr;gap:9px;margin-bottom:8px;font-size:14px}time{font-size:12px}.older-news summary{margin-left:74px}
+ .map{display:flex;flex-direction:column;isolation:isolate;gap:0;padding:4px 0 0}
+ .node,.n0,.n3{padding:2px 0 2px 28px;text-align:left;display:flex;gap:0 12px;align-items:baseline;width:auto;flex-wrap:wrap}
+ .node:before{left:8px;top:14px;width:8px;height:8px}.node b{font-size:20px}.node span{font-size:13px}
+ .edge{padding:7px 0 7px 28px;margin:0;text-align:left;justify-content:start;font-weight:550;font-size:13px;align-self:stretch}
+ .edge:after{inset:-8px auto -7px 7px;height:auto;border:none;border-left:2px solid currentColor;border-radius:0;z-index:0}
+ .bar a{font-size:13px}.filters{gap:4px 15px}.filters button{font-size:12px}.toolbar{gap:5px}.paper,.paper.short{display:block;padding:19px 0}.thumb{max-width:325px;margin:0 auto 15px}.thumb img{max-height:172px}.thumb span{opacity:1;bottom:0}.paper.short .entry{display:block}.paper.short .by{margin-top:5px}.short .actions{margin:10px 0 6px}
+ h3{font-size:17px}.by,.contribution,.summary,#background p{font-size:14px}.venue{font-size:12px}.tags{font-size:11.5px}.actions{gap:6px 14px}.summary-toggle{padding:6px 10px}
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 35px; }
-body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); font-size: 16px; line-height: 1.65; -webkit-font-smoothing: antialiased; }
-a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-a:hover { color: var(--accent-dark); }
-a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 2px; }
-::selection { background: #d2e4d9; color: var(--ink); }
-p, h1, h2, h3 { margin-top: 0; }
-p { margin-bottom: 16px; }
-.wrap { max-width: 1120px; margin: 0 auto; padding: 0 40px; }
-.skip { position: absolute; left: 20px; top: -80px; z-index: 10; padding: 12px 20px; background: var(--ink); color: white; }
-.skip:focus { top: 12px; color: white; }
-.site-header { border-bottom: 1px solid var(--line); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 86px; }
-.brand { color: var(--ink); font-size: 18px; font-weight: 650; letter-spacing: -.035em; text-decoration: none; white-space: nowrap; }
-.nav { display: flex; flex-wrap: wrap; align-items: center; gap: 26px; font-size: 14px; }
-.nav a { color: var(--muted); text-decoration: none; }
-.nav a:hover, .nav a[aria-current] { color: var(--accent); }
-.nav .nav-resume { color: var(--accent); font-weight: 650; }
-.hero { padding: 64px 0 38px; }
-.hero-grid { display: grid; grid-template-columns: 1.65fr 1fr; gap: 68px; align-items: center; }
-.eyebrow { font-size: 11px; line-height: 1.5; text-transform: uppercase; letter-spacing: .14em; font-weight: 650; color: var(--accent); margin: 0 0 18px; }
-h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(40px,4.9vw,58px); line-height: 1.07; letter-spacing: -.04em; margin-bottom: 24px; }
-.hero-copy { max-width: 650px; }
-.hero-copy p { font-size: 16px; line-height: 1.75; }
-.hero-copy .lead { font-size: 17px; }
-.inline-link { text-decoration: none; border-bottom: 1px solid #b1c9bd; }
-.social { display: flex; flex-wrap: wrap; gap: 10px 23px; margin-top: 23px; font-size: 14px; }
-.social a { text-decoration: none; }
-.system-card { background: var(--ink); color: var(--white); padding: 31px 29px 28px; border-radius: 3px; }
-.system-card .eyebrow { color: #b9d7c9; margin-bottom: 17px; }
-.system-card h2 { font-family: var(--serif); font-size: 33px; line-height: 1.1; font-weight: 400; letter-spacing: -.025em; margin: 0 0 10px; }
-.system-card .system-description { color: #dce6e2; font-size: 14px; line-height: 1.65; margin-bottom: 25px; }
-.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; border-top: 1px solid #49615f; border-bottom: 1px solid #49615f; padding: 22px 0; margin: 0 0 23px; }
-.metric strong { display: block; font-family: var(--serif); font-size: 35px; font-weight: 400; letter-spacing: -.03em; line-height: 1; margin-bottom: 9px; }
-.metric span { display: block; font-size: 11px; line-height: 1.5; color: #ccddd5; }
-.system-card .button { color: var(--ink); background: #ecf2ed; width: 100%; justify-content: space-between; }
-.button { display: inline-flex; align-items: center; gap: 20px; padding: 11px 17px; border-radius: 2px; font-size: 13px; font-weight: 600; text-decoration: none; }
-.button span[aria-hidden] { font-size: 18px; line-height: 1; }
-.availability { display: flex; align-items: baseline; justify-content: space-between; gap: 22px; padding: 17px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 39px; font-size: 13px; }
-.availability p { margin: 0; }
-.availability-links { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; white-space: nowrap; }
-.availability a { white-space: nowrap; font-weight: 600; text-decoration: none; }
-.dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); margin-right: 10px; vertical-align: 2px; }
-.news { display: grid; grid-template-columns: 155px 1fr; gap: 34px; padding: 24px 0 43px; }
-.small-heading { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; font-weight: 650; color: var(--muted); line-height: 1.6; margin: 3px 0 0; }
-.news-list { list-style: none; margin: 0; padding: 0; font-size: 13px; }
-.news-list li { display: grid; grid-template-columns: 76px 1fr; gap: 18px; margin: 0 0 10px; }
-.news-list li:last-child { margin-bottom: 0; }
-.news-list time, .news-date { color: var(--muted); font-variant-numeric: tabular-nums; }
-.news-list a { text-decoration: none; }
-.section { border-top: 1px solid var(--line); padding: 46px 0; }
-.section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 25px; margin-bottom: 26px; }
-.section-heading h2, .about h2 { font-family: var(--serif); font-size: 33px; font-weight: 400; letter-spacing: -.025em; line-height: 1.2; margin: 0; }
-.section-heading > a { font-size: 13px; white-space: nowrap; text-decoration: none; }
-.section-intro { max-width: 780px; color: var(--muted); margin: -9px 0 32px; font-size: 15px; }
-.track-header { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 18px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
-.track-header.spaced { margin-top: 42px; }
-.track-title { font-size: 11px; text-transform: uppercase; letter-spacing: .14em; font-weight: 700; color: var(--accent); margin: 0; }
-.track-note { font-size: 13px; color: var(--muted); margin: 0; }
-.research-grid { display: grid; grid-template-columns: 1fr; gap: 22px; }
-.research-card { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 34px; align-items: start; padding: 28px; border: 1px solid var(--line); background: var(--white); border-radius: 3px; }
-.research-card.primary { background: var(--soft); border-color: #c5d7cb; }
-.project-figure { margin: 0; }
-.project-figure a { display: block; padding: 10px; background: var(--white); border: 1px solid var(--line); border-radius: 3px; }
-.project-figure img { display: block; width: 100%; height: auto; }
-.project-figure figcaption { margin-top: 9px; font-size: 11px; line-height: 1.55; color: var(--muted); }
-.project-figure figcaption a { display: inline; padding: 0; border: 0; background: none; }
-.project-type { color: var(--accent); font-size: 10px; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; margin-bottom: 12px; }
-.research-card h3, .featured-card h3 { font-size: 24px; font-weight: 600; letter-spacing: -.035em; line-height: 1.2; margin: 0 0 12px; }
-.research-card .project-summary, .featured-card .project-summary { font-size: 15px; line-height: 1.7; color: var(--ink); }
-.research-card .project-status, .featured-card .project-status { color: var(--muted); font-size: 12px; line-height: 1.65; margin: 18px 0 0; }
-.project-links { display: flex; flex-wrap: wrap; gap: 18px; margin: 15px 0 0; font-size: 13px; font-weight: 600; }
-.project-links a { text-decoration: none; }
-.featured-pair { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }
-.featured-card { display: flex; flex-direction: column; padding: 28px; border: 1px solid var(--line); background: var(--white); border-radius: 3px; }
-.featured-card.primary { background: var(--soft); border-color: #c5d7cb; }
-.card-metrics { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; margin: 6px 0 18px; }
-.card-metric strong { display: block; font-family: var(--serif); font-size: 22px; font-weight: 400; letter-spacing: -.02em; line-height: 1.15; color: var(--ink); margin-bottom: 3px; }
-.card-metric span { display: block; font-size: 11px; line-height: 1.45; color: var(--muted); }
-.featured-card .card-foot { margin-top: auto; }
-.other-work { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px; align-items: start; }
-.other-work h3 { font-size: 19px; letter-spacing: -.025em; line-height: 1.3; margin-bottom: 8px; }
-.other-work p { font-size: 14px; color: var(--muted); margin-bottom: 10px; line-height: 1.7; }
-.other-work .project-links { font-size: 12px; margin-top: 10px; }
-.pubs { list-style: none; margin: 0; padding: 0; }
-.pub { padding: 20px 0; border-top: 1px solid var(--line); margin: 0; }
-.pub:first-child { padding-top: 0; border-top: 0; }
-.pub-title { display: block; font-size: 16px; font-weight: 600; line-height: 1.5; color: var(--ink); text-decoration: none; max-width: 920px; }
-.pub-title:hover { color: var(--accent); }
-.pub-authors { display: block; font-size: 13px; color: var(--muted); margin: 5px 0 3px; }
-.pub-authors strong { color: var(--ink); font-weight: 600; }
-.pub-venue { display: block; font-size: 12px; color: var(--accent); }
-.pub-note { color: var(--muted); font-size: 12px; margin: -9px 0 24px; }
-.about-grid { display: grid; grid-template-columns: 1.12fr 1fr; gap: 64px; }
-.about h2 { margin-bottom: 21px; }
-.about p { color: var(--muted); font-size: 15px; }
-.education-list { list-style: none; margin: 2px 0 0; padding: 0; }
-.education-list li { padding: 0 0 18px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
-.education-list li:last-child { padding: 0; margin: 0; border: 0; }
-.education-list strong { display: block; font-size: 14px; font-weight: 600; }
-.education-list span { display: block; font-size: 13px; color: var(--muted); }
-.education-list .degree-date { font-size: 11px; color: var(--accent); margin-top: 4px; }
-.contact-section { border-top: 1px solid var(--line); padding: 37px 0; display: flex; align-items: center; justify-content: space-between; gap: 36px; }
-.contact-section h2 { font-family: var(--serif); font-size: 28px; font-weight: 400; line-height: 1.2; letter-spacing: -.02em; margin: 0 0 8px; }
-.contact-section p { font-size: 14px; color: var(--muted); margin: 0; }
-.contact-section > a { font-size: 15px; white-space: nowrap; }
-.site-footer { border-top: 1px solid var(--line); padding: 19px 0 26px; color: var(--muted); font-size: 11px; }
-.footer-inner { display: flex; justify-content: space-between; gap: 24px; }
-.footer-inner a { text-decoration: none; }
-.preview-older { margin-top: 25px; border-top: 1px solid var(--line); padding-top: 20px; }
-.preview-older summary { cursor: pointer; color: var(--accent); font-size: 14px; }
-.preview-older .pubs { margin-top: 22px; }
-@media (max-width:900px) {
- .wrap { padding: 0 28px; }
- .hero-grid { gap: 32px; grid-template-columns: 1.4fr 1fr; }
- h1 { font-size: 46px; }
- .hero-copy .lead { font-size: 16px; }
- .system-card { padding: 26px 23px; }
- .system-card h2 { font-size: 30px; }
- .research-card { padding: 24px; grid-template-columns: 1fr; gap: 22px; }
- .featured-pair { grid-template-columns: 1fr; }
- .other-work { grid-template-columns: 1fr; gap: 20px; }
- .nav { gap: 20px; }
- .about-grid { gap: 36px; }
+@media(max-width:560px){
+ .identity{grid-template-columns:75px minmax(0,1fr);gap:10px 17px}.intro{display:contents}.portrait{width:75px;height:75px;grid-column:1;grid-row:1 / 3;outline-offset:2px}
+ h1{grid-column:2;align-self:end;font-size:clamp(22px,6.45vw,32px);margin:0}.intro p{align-self:start;font-size:13.5px;grid-column:2;line-height:1.4}.social{margin-top:7px;grid-column:1/-1;gap:4px 14px}.social a:first-child{width:100%}
+ .story{margin-top:15px}.navlinks{font-size:12px}.bar{gap:6px 10px}dialog{padding:14px}
 }
-@media (max-width:680px) {
- .wrap { padding: 0 22px; }
- .header-inner { padding-top: 20px; padding-bottom: 17px; flex-direction: column; align-items: flex-start; gap: 12px; }
- .brand { font-size: 19px; }
- .nav { gap: 23px; font-size: 13px; }
- .hero { padding-top: 36px; }
- .hero-grid, .research-grid, .about-grid { grid-template-columns: 1fr; gap: 24px; }
- h1 { font-size: 42px; max-width: 550px; }
- .hero-copy p, .hero-copy .lead { font-size: 15px; }
- .hero .eyebrow { font-size: 10px; }
- .system-card { padding: 25px; }
- .system-card .system-description { margin-bottom: 17px; }
- .metrics { padding: 18px 0; margin-bottom: 19px; }
- .metric strong { font-size: 37px; }
- .availability { margin-top: 28px; align-items: flex-start; flex-direction: column; gap: 10px; font-size: 12px; }
- .news { grid-template-columns: 1fr; gap: 14px; padding: 18px 0 30px; }
- .news-list { font-size: 12px; }
- .news-list li { grid-template-columns: 63px 1fr; gap: 12px; margin-bottom: 13px; }
- .section { padding: 32px 0; }
- .section-heading { margin-bottom: 24px; align-items: flex-start; flex-direction: column; gap: 11px; }
- .section-heading h2, .about h2 { font-size: 30px; }
- .section-intro { font-size: 14px; }
- .track-header { flex-direction: column; gap: 4px; }
- .research-card h3, .featured-card h3 { font-size: 22px; }
- .featured-card { padding: 22px; }
- .project-figure a { padding: 6px; }
- .pub-title { font-size: 15px; }
- .pub-authors { font-size: 12px; }
- .pub-venue { font-size: 11px; }
- .contact-section { flex-direction: column; align-items: flex-start; gap: 16px; padding: 28px 0; }
- .contact-section > a { white-space: normal; overflow-wrap: anywhere; }
- .footer-inner { flex-direction: column; gap: 7px; }
-}
-@media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
-@media print {
- body { background:white; color:black; font-size:11pt; }
- .site-header,.skip,.availability,.site-footer { display:none; }
- .wrap { max-width:none; padding:0; }
- .hero,.section { padding:20px 0; }
- .hero-grid,.research-grid,.research-card,.featured-pair,.other-work,.about-grid { display:block; }
- .project-figure { max-width:5in; margin-bottom:12px; }
- .system-card { background:white; color:black; border:1px solid #888; margin:20px 0; }
- .system-card .eyebrow,.system-card .system-description,.metric span { color:#333; }
- .research-card,.featured-card,.pub { break-inside:avoid; margin-bottom:15px; }
- a { color:inherit; }
-}
+@media(max-width:370px){.navlinks{font-size:11px}.wrap{width:calc(100% - 28px)}.identity{column-gap:12px}.social{gap:4px 12px}.navlinks a[href="#research"]{display:none}}
+@media print{header,dialog,.skip,.toolbar,.summary-toggle,.thumb span,footer{display:none!important}.paper[hidden]{display:grid!important}section,.paper{break-inside:avoid}.summary[hidden]{display:block!important}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Utku Umur Acikalin","url":"https://utkuumur.github.io/","email":"mailto:uuacikalin@gmail.com","jobTitle":"Computer Science Ph.D. candidate","affiliation":{"@type":"CollegeOrUniversity","name":"Cornell University"},"sameAs":["https://github.com/utkuumur","https://scholar.google.com/citations?user=acAG2w4AAAAJ&hl=en","https://www.linkedin.com/in/uuacikalin","https://orcid.org/0000-0002-0381-8831"],"knowsAbout":["AI for Science","Molecular machine learning","Looped transformers","Mixture of Experts","Test-time compute","Mass spectrometry","Combinatorial optimization"]}</script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="site-header">
-<div class="wrap header-inner">
-<a class="brand" href="#main">Utku Umur Acikalin</a>
-<nav aria-label="Main navigation" class="nav"><a href="#research">Research</a><a href="#publications">Publications</a><a href="#about">About</a><a class="nav-resume" href="Utku_Acikalin_Resume_2027.pdf">Résumé <span aria-hidden="true">↗</span></a></nav>
-</div>
-</header>
-<main class="wrap" id="main">
-<section aria-labelledby="intro-title" class="hero">
-<div class="hero-grid">
-<div class="hero-copy">
-<p class="eyebrow">Cornell Computer Science · Gomes Lab</p>
-<h1 id="intro-title">Structured ML for<br/>molecules &amp; graphs.</h1>
-<p class="lead">I'm Utku, a fourth-year Ph.D. candidate at <strong>Cornell University</strong>, advised by <a class="inline-link" href="https://www.cs.cornell.edu/gomes/">Carla P. Gomes</a>.</p>
-<p>My research spans two connected threads: <strong>AI for molecular discovery</strong>, which combines neural models with chemical rules and combinatorial search to identify unknown molecules from tandem mass spectra, and <strong>weight reuse &amp; test-time compute</strong>, which studies how parameter reuse and iterative refinement let networks go beyond their training depth and training distribution.</p>
-<p>Across both directions, I care about interpretability, generalization, and real-world scale. <strong>AIMe</strong> explains predicted mass spectra through mechanistic fragmentation pathways and runs as a public search engine over 105M molecules; <strong>GEMS</strong> guides discrete molecular graph search with spectral evidence; <strong>MoRE</strong> reuses expert weights across layers, and <strong>X²GNN</strong> reuses one model across inference loops and generalizes to much larger graphs.</p>
-<p>I also work on large language models in financial economics (<a class="inline-link" href="https://doi.org/10.1016/j.jfineco.2026.104306">JFE 2026</a>) and combinatorial probabilistic reasoning (<a class="inline-link" href="https://ojs.aaai.org/index.php/AAAI/article/view/39692">AAAI 2026</a>).</p>
-<div aria-label="Professional profiles" class="social"><a href="mailto:uuacikalin@gmail.com">Email</a><a href="https://scholar.google.com/citations?user=acAG2w4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/utkuumur">GitHub</a><a href="https://www.linkedin.com/in/uuacikalin">LinkedIn</a><a href="https://orcid.org/0000-0002-0381-8831">ORCID</a></div>
-</div>
-<aside aria-label="AIMe public research system" class="system-card">
-<p class="eyebrow">Public research system</p>
-<h2>AIMe + MS²KOSMOS</h2>
-<p class="system-description">Spectral prediction, molecular search, and interpretable fragmentation in one research workflow.</p>
-<div aria-label="MS2KOSMOS scale" class="metrics">
-<div class="metric"><strong>105M</strong><span>molecular structures</span></div>
-<div class="metric"><strong>800M+</strong><span>predicted MS/MS spectra</span></div>
-</div>
-<a class="button" href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/search.html">Explore the public demo <span aria-hidden="true">↗</span></a>
-</aside>
-</div>
-<div class="availability">
-<p><span aria-hidden="true" class="dot"></span>Exploring <strong>Summer 2027 industry research internships</strong> in looped &amp; efficient ML architectures, test-time compute, and AI for science.</p>
-<div class="availability-links"><a href="Utku_Acikalin_Resume_2027_ML.pdf">ML / LLMs résumé <span aria-hidden="true">↗</span></a><a href="Utku_Acikalin_Resume_2027.pdf">AI4Science résumé <span aria-hidden="true">↗</span></a></div>
-</div>
+<body id="top">
+<a class="skip" href="#bio">Skip to bio</a>
+<header><nav class="wrap" aria-label="Main navigation">
+<a class="brand" href="#top">Cornell Computer Science</a>
+<div class="navlinks"><a href="#bio">About</a><a href="#news">News</a><a href="#research">Research map</a><a href="#publications">Publications</a><a href="#background">Background</a><a href="#resumes">Résumés</a></div>
+</nav></header>
+<main class="wrap">
+<section class="bio" id="bio" aria-label="About Utku">
+  <div class="identity">
+    <img class="portrait" width="150" height="150" src="images/utku.jpg" alt="Utku Umur Acikalin">
+    <div class="intro">
+      <h1>Utku Umur Acikalin</h1>
+      <p>I’m a fourth-year Ph.D. candidate in computer science at <strong>Cornell University</strong>, advised by <a href="https://www.cs.cornell.edu/gomes/">Carla P. Gomes</a>.</p>
+      <div class="social"><a href="mailto:uuacikalin@gmail.com">uuacikalin@gmail.com</a><a href="https://scholar.google.com/citations?user=acAG2w4AAAAJ&amp;hl=en">Google Scholar</a><a href="https://github.com/utkuumur">GitHub</a><a href="https://www.linkedin.com/in/uuacikalin">LinkedIn</a><a href="https://orcid.org/0000-0002-0381-8831">ORCID</a></div>
+    </div>
+  </div>
+  <div class="story">
+    <p>My research spans <strong>AI for scientific discovery</strong>, <strong>learning to search and optimize</strong>, and <strong>weight sharing and looped models</strong>.</p>
+    <p>I work with chemists to identify unknown molecules from mass spectra. These problems motivate my broader interest in learning from indirect supervision and searching large hypothesis spaces. Our <a href="#aime" data-paper="aime">AIMe</a> model helped identify a previously unreported ring-shaped polyamine, which our collaborators confirmed by synthesis. Anyone can <a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/search.html">search its predictions for 105 million molecules</a>. <a href="#gems" data-paper="gems">GEMS</a> finds molecules that are missing from the database by editing known structures.</p>
+    <p>I am also interested in models that use extra computation at test time to solve problems beyond those they were trained on. We trained <a href="#x2gnn" data-paper="x2gnn">X²GNN</a> to refine a solution once and ran it for over a thousand iterations. GEMS trains on molecules at most three edits apart and finds targets along longer paths. In <a href="#more" data-paper="more">MoRE</a>, sharing experts across adjacent layers improves language modeling at a fixed parameter budget.</p>
+  </div>
+  <div class="resumes" id="resumes"><span>I’m looking for a <strong>Summer 2027 research internship</strong> in ML architectures, test-time compute or AI for science.</span><span class="cvlinks"><a href="Utku_Acikalin_Resume_2027_ML.pdf">ML &amp; LLMs résumé ↗</a><a href="Utku_Acikalin_Resume_2027.pdf">AI for Science résumé ↗</a></span></div>
 </section>
-<section aria-labelledby="news-title" class="news">
-<h2 class="small-heading" id="news-title">Recent updates</h2>
-<ul class="news-list">
-<li><time datetime="2026-10">Oct 2026</time><span>The updated <a href="https://arxiv.org/abs/2610.23617">GEMS preprint</a> (fingerprint-guided learned search over isomer graphs) is on arXiv and under review at <strong>ICLR 2027</strong>.</span></li>
-<li><time datetime="2026-08">Aug 2026</time><span><a href="https://doi.org/10.64898/2026.08.05.743095">AIMe is on bioRxiv</a> and under review at Nature. The <a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/search.html">public research system</a> is live.</span></li>
-<li><span class="news-date">2026</span><span><a href="https://openreview.net/forum?id=M6l3jRDIV9">MoRE: Mixture of Reused Experts</a> was accepted to <strong>COLM 2026</strong>.</span></li>
-<li><time datetime="2026-07">Jul 2026</time><span><strong>ICML workshops:</strong> GEMS at GenBio (spotlight) and AI4Physics (poster); MoRE at Weight-Space Symmetries (poster).</span></li>
-<li><time datetime="2026-05">May 2026</time><span>Our paper on lost patent protection and competition was published in the <a href="https://doi.org/10.1016/j.jfineco.2026.104306">Journal of Financial Economics</a>.</span></li>
+<section id="news">
+<h2>News</h2>
+<ul class="timeline">
+<li><time datetime="2026-12">Dec 2026</time><span><a href="https://arxiv.org/abs/2610.23617">GEMS</a> was accepted to <strong>ICLR 2027</strong>.</span></li>
+<li><time datetime="2026-09">Sep 2026</time><span>The <a href="https://btiscience.org/new-ai-tool-maps-the-hidden-universe-of-small-molecules/">Boyce Thompson Institute</a> covered our molecular discoveries with AIMe. <a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/search.html">Try the search engine ↗</a></span></li>
+<li><time datetime="2026">2026</time><span><a href="https://arxiv.org/abs/2609.18176">MoRE</a> was accepted to the Conference on Language Modeling (COLM).</span></li>
+</ul>
+<details class="older-news"><summary>Earlier updates</summary><ul class="timeline">
+<li><time datetime="2026-10">Oct 2026</time><span>Our <a href="https://arxiv.org/abs/2610.23617">GEMS preprint</a> on learned search over molecular structures is on arXiv.</span></li>
+<li><time datetime="2026-08">Aug 2026</time><span>The <a href="https://doi.org/10.64898/2026.08.05.743095">AIMe preprint</a> and <a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/">MS²KOSMOS</a> are public.</span></li>
+<li><time datetime="2026-07">Jul 2026</time><span>At ICML in Seoul, I presented GEMS at GenBio (spotlight) and AI4Physics, and MoRE at Weight-Space Symmetries.</span></li>
+<li><time datetime="2026-05">May 2026</time><span>Our <a href="https://doi.org/10.1016/j.jfineco.2026.104306">patent study</a> appeared in the <em>Journal of Financial Economics</em>.</span></li>
+</ul></details>
+</section>
+<section id="research">
+<h2>Research map</h2>
+<div class="map" role="group" aria-label="Research projects and the areas they share">
+<a href="#aime" class="node n0" data-paper="aime"><b>AIMe</b><span>Spectrum prediction</span></a>
+<a href="#publications" class="edge science e0" data-topic="science"><span>AI for Scientific Discovery</span></a>
+<a href="#gems" class="node n1" data-paper="gems"><b>GEMS</b><span>Molecular search</span></a>
+<a href="#publications" class="edge search e1" data-topic="search"><span>Learning to Search and Optimize</span></a>
+<a href="#x2gnn" class="node n2" data-paper="x2gnn"><b>X²GNN</b><span>Graph optimization</span></a>
+<a href="#publications" class="edge arch e2" data-topic="arch"><span>Weight Sharing and Looped Models</span></a>
+<a href="#more" class="node n3" data-paper="more"><b>MoRE</b><span>Language modeling</span></a>
+</div>
+<ul class="questions">
+<li class="science">How can we discover previously unknown structures and understand the processes behind them from partial, noisy observations?</li>
+<li class="search">How should learned algorithms balance exploration and exploitation when given additional computation at inference time?</li>
+<li class="arch">Which computations can share parameters, and how can we design models that continue to improve beyond their training depth?</li>
 </ul>
 </section>
-<section aria-labelledby="research-title" class="section" id="research">
-<div class="section-heading"><h2 id="research-title">Research</h2><a href="#publications">Publications and preprints <span aria-hidden="true">↗</span></a></div>
-<p class="section-intro">I build machine learning methods that exploit problem structure, parameter reuse, and iterative test-time search, both for scientific discovery and for core deep learning architectures.</p>
-
-<div class="track-header">
-<h3 class="track-title">AI for Molecular Discovery</h3>
-<p class="track-note">Neuro-symbolic prediction, learned graph search, and database-scale retrieval</p>
+<section id="publications" aria-labelledby="pubtitle">
+<div class="bar"><h2 id="pubtitle">Selected publications</h2><a href="https://scholar.google.com/citations?user=acAG2w4AAAAJ&amp;hl=en">Google Scholar ↗</a></div>
+<div class="toolbar" hidden>
+  <div class="filters" role="group" aria-label="Filter selected publications">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="science" class="science" aria-pressed="false">AI for Science</button>
+    <button type="button" data-filter="search" class="search" aria-pressed="false">Search &amp; Optimization</button>
+    <button type="button" data-filter="arch" class="arch" aria-pressed="false">Weight Sharing &amp; Looped Models</button>
+    <button type="button" data-filter="nlp" class="nlp" aria-pressed="false">Language Models</button>
+  </div>
+  <span class="note">* Equal contribution</span>
+  <span class="visually-hidden" id="tally" aria-live="polite"></span>
 </div>
-<div class="research-grid">
-<article class="research-card primary">
-<figure class="project-figure">
-<a href="images/aime-fig1.jpg"><img alt="Overview figure of AIMe: PubChem structures and training spectra feed DeepMS2Reasoner, which fragments caffeine step by step into a predicted MS2 spectrum; below, MS2KOSMOS takes the spectrum of an unknown and returns similarity-ranked candidate structures." height="1095" loading="lazy" src="images/aime-fig1.jpg" width="1370"/></a>
-<figcaption>Overview of AIMe: training, in-silico fragmentation, and search over MS²KOSMOS. Fig. 1 of the <a href="https://doi.org/10.64898/2026.08.05.743095">preprint</a>, CC BY-ND 4.0. Click to enlarge.</figcaption>
-</figure>
-<div class="project-body">
-<p class="project-type">Molecular discovery · Neuro-symbolic AI</p>
-<h3>AIMe &amp; MS²KOSMOS</h3>
-<p class="project-summary">AIMe combines learned spectral prediction with chemically constrained fragmentation, reaching 0.83 cosine similarity on NIST vs. 0.75 for the strongest baseline. MS²KOSMOS makes the resulting molecular space searchable over 105M structures and 800M+ predicted spectra, with peak-level structural annotations and fragmentation-pathway explanations.</p>
-<p class="project-summary">I co-designed and implemented AIMe and co-developed its public interface. The collaborative study used the system to elucidate previously unreported microbiota-dependent polyamines, with validation by chemical synthesis.</p>
-<p class="project-status">Co-first author · bioRxiv 2026; under review at Nature</p>
-<div class="project-links"><a href="https://doi.org/10.64898/2026.08.05.743095">Read the preprint <span aria-hidden="true">↗</span></a><a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/search.html">Try the system <span aria-hidden="true">↗</span></a></div>
-</div>
+<div id="papers">
+<article class="paper" id="aime" data-topics="science">
+  <a class="thumb" href="images/aime-fig1.jpg" aria-label="Enlarge the AIMe &amp; MS²KOSMOS figure" data-caption="AIMe and MS²KOSMOS. Training, fragmentation and spectral search. Figure 1 of the preprint, CC BY-ND 4.0."><img alt="Overview figure of AIMe: PubChem structures and training spectra feed DeepMS2Reasoner, which fragments caffeine step by step into a predicted MS2 spectrum; below, MS2KOSMOS takes the spectrum of an unknown and returns similarity-ranked candidate structures." height="1095" loading="lazy" src="images/aime-fig1.jpg" width="1370"><span aria-hidden="true">⤢</span></a>
+  <div class="entry">
+    <p class="venue">bioRxiv 2026 · Under review at Nature</p>
+    <h3><a href="https://doi.org/10.64898/2026.08.05.743095">AIMe &amp; MS²KOSMOS · Charting the small-molecule universe from mass spectra with neuro-symbolic AI</a></h3>
+    <p class="by"><strong>U. U. Acikalin*</strong>, D. Feng*, A. M. Ferber*, G. J. Gouveia*, et al.</p>
+    <p class="contribution">AIMe predicts a mass spectrum by modeling how the molecule breaks apart step by step, without seeing those steps in training. I co-designed and implemented AIMe, built its search index and helped develop the public interface.</p>
+    <div class="actions">
+      <button aria-expanded="false" aria-controls="summary-aime" class="summary-toggle">Summary <span>+</span></button>
+      <a href="https://doi.org/10.64898/2026.08.05.743095">Preprint ↗</a> <a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/search.html">Try AIMe ↗</a>
+    </div>
+    <div class="summary" id="summary-aime"><a class="zoom" href="images/aime-fig1.jpg" aria-label="Enlarge the figure" data-caption="AIMe and MS²KOSMOS. Training, fragmentation and spectral search. Figure 1 of the preprint, CC BY-ND 4.0."><img alt="Overview figure of AIMe: training, step-by-step fragmentation and spectral search." height="1095" loading="lazy" src="images/aime-fig1.jpg" width="1370"></a><p class="figcap">AIMe and MS²KOSMOS. Training, fragmentation and spectral search. Figure 1 of the preprint, CC BY-ND 4.0.</p><p>In tandem mass spectrometry, molecular ions break apart into charged fragments, and the spectrum records their relative abundance. A single peak can have several explanations. We train AIMe on molecules paired with measured spectra, without labels for the intermediate steps.</p><p>The model assigns probabilities to individual steps. When two paths reach the same chemical state, we combine their probabilities and reuse the computation that follows. Those probabilities determine which branches to explore further and how much each path contributes to a peak. AIMe reaches 0.83 average cosine similarity on NIST.</p><p>Chemists can inspect the proposed fragmentation paths in <a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/">MS²KOSMOS</a>, our public search system over 105 million structures and more than 800 million predicted spectra.</p></div>
+    <div class="tags"><span class="science">AI for Science</span></div>
+  </div>
 </article>
-
-<article class="research-card">
-<figure class="project-figure">
-<a href="images/gems-fig1.png"><img alt="Overview figure of GEMS in three panels: seed retrieval from an MS/MS spectrum with MIST and PubChem, fingerprint-guided editing where a learned policy scores bond edits and two edits turn a seed into the target molecule, and search and ranking across five seeds." height="909" loading="lazy" src="images/gems-fig1.png" width="1676"/></a>
-<figcaption>GEMS on one NPLIB1 query: seed retrieval, fingerprint-guided editing, search and ranking. Figure 1 of the <a href="https://arxiv.org/abs/2610.23617">preprint</a>. Click to enlarge.</figcaption>
-</figure>
-<div class="project-body">
-<p class="project-type">Molecular structure · Learned graph search</p>
-<h3>GEMS</h3>
-<p class="project-summary">GEMS treats known-formula structure elucidation as learned iterative search over isomer graphs. Starting from database candidates, it refines complete structures through bond edits that preserve the molecular formula and every atom's valence, so it can reach molecules outside the database.</p>
-<p class="project-summary">A policy links fingerprints predicted from the spectrum by MIST to the candidate's atoms and bonds, and scores every valid edit in one forward pass. Shortest-path supervision allows pretraining on structures alone. With the true structure excluded from the starting set, GEMS reaches 30.2% Hit@1 on MassSpecGym and 29.6% on NPLIB1.</p>
-<p class="project-status">First author · arXiv 2026, under review at ICLR 2027 · earlier version: ICML 2026 workshops, GenBio spotlight and AI4Physics poster</p>
-<div class="project-links"><a href="https://arxiv.org/abs/2610.23617">Read the preprint <span aria-hidden="true">↗</span></a><a href="https://openreview.net/forum?id=Ic5qOZ6xur">Workshop paper <span aria-hidden="true">↗</span></a></div>
-</div>
+<article class="paper" id="gems" data-topics="science search">
+  <a class="thumb" href="images/gems-fig1.png" aria-label="Enlarge the GEMS figure" data-caption="A search from retrieved candidates through fingerprint-guided edits to a ranked set of structures. Figure 1 of the GEMS preprint."><img alt="Overview figure of GEMS in three panels: seed retrieval from an MS/MS spectrum with MIST and PubChem, fingerprint-guided editing where a learned policy scores bond edits and two edits turn a seed into the target molecule, and search and ranking across five seeds." height="909" loading="lazy" src="images/gems-fig1.png" width="1676"><span aria-hidden="true">⤢</span></a>
+  <div class="entry">
+    <p class="venue">ICLR 2027</p>
+    <h3><a href="https://arxiv.org/abs/2610.23617">GEMS: Molecular Structure Elucidation as Learned Search over Isomer Graphs</a></h3>
+    <p class="by"><strong>U. U. Acikalin</strong>, Y. Wang, G. J. Gouveia, T. Schwertfeger, F. C. Schroeder, C. P. Gomes.</p>
+    <p class="contribution">What if the right molecule is missing from the database? GEMS edits known molecules into new ones, one bond edit at a time, guided by a fingerprint predicted from the spectrum. It ranked the correct molecule first more often than all baselines in our study on NPLIB1 and MassSpecGym.</p>
+    <div class="actions">
+      <button aria-expanded="false" aria-controls="summary-gems" class="summary-toggle">Summary <span>+</span></button>
+      <a href="https://arxiv.org/abs/2610.23617">Preprint ↗</a> <a href="https://openreview.net/forum?id=Ic5qOZ6xur">Workshop paper ↗</a>
+    </div>
+    <div class="summary" id="summary-gems"><a class="zoom" href="images/gems-fig1.png" aria-label="Enlarge the figure" data-caption="A search from retrieved candidates through fingerprint-guided edits to a ranked set of structures. Figure 1 of the GEMS preprint."><img alt="Overview figure of GEMS: seed retrieval, fingerprint-guided editing, search and ranking." height="909" loading="lazy" src="images/gems-fig1.png" width="1676"></a><p class="figcap">A search from retrieved candidates through fingerprint-guided edits to a ranked set of structures. Figure 1 of the GEMS preprint.</p><p>GEMS starts from known molecules with the right formula and edits their bonds. Every edit preserves the formula and each atom’s valence. A learned policy scores all valid edits in one pass, using a fingerprint predicted from the spectrum.</p><p>We train the policy on every first edit that starts a shortest path, for pairs up to three edits apart. This supervision needs no spectra, so the policy is pretrained on PubChem structures alone. From random starting isomers, deeper search keeps finding targets along paths longer than any it saw in training. The same policy also refines the outputs of MS-GPT and FRIGID without retraining.</p><p>With the target excluded from the starting set, GEMS achieved higher Hit@1 and Hit@10 than all baselines in our study on both NPLIB1 and MassSpecGym. In our NPLIB1 runs, GEMS was hundreds of times faster than FRIGID. An earlier version appeared at the ICML 2026 GenBio and AI4Physics workshops, including a GenBio spotlight.</p></div>
+    <div class="tags"><span class="science">AI for Science</span><span class="search">Search &amp; Optimization</span></div>
+  </div>
+</article>
+<article class="paper" id="x2gnn" data-topics="search arch">
+  <a class="thumb" href="images/x2gnn-fig3-annotated.png" aria-label="Enlarge the X²GNN figure" data-caption="The circles mark the training depth of two iterations (construction and one refinement) on the blue curves. The figure uses up to 256 iterations on RB250. The 1,024-iteration result comes from a separate evaluation. Adapted from Figure 3 of X²GNN."><img alt="Test-time search dynamics of X2GNN on RB250 graphs for Max Clique (a) and Max Independent Set (b). Each curve is one number of parallel candidates C, plotted against the total budget C times T. A ring marks the training depth, T = 2, on the C = 2 curve. The gap to optimal keeps falling as T grows to 256." height="694" loading="lazy" src="images/x2gnn-fig3-annotated.png" width="1858"><span aria-hidden="true">⤢</span></a>
+  <div class="entry">
+    <p class="venue">ICLR 2025</p>
+    <h3><a href="https://openreview.net/forum?id=vaJ4FObpXN">X²GNN · Learning to Explore and Exploit with GNNs for Unsupervised Combinatorial Optimization</a></h3>
+    <p class="by"><strong>U. U. Acikalin</strong>, A. M. Ferber, C. P. Gomes.</p>
+    <p class="contribution">X²GNN is trained to refine a solution once. At test time it finds better solutions on average with more steps, up to 1,024. On Max Clique graphs four times larger than in training, it came within 1.2% of optimal.</p>
+    <div class="actions">
+      <button aria-expanded="false" aria-controls="summary-x2gnn" class="summary-toggle">Summary <span>+</span></button>
+      <a href="https://openreview.net/forum?id=vaJ4FObpXN">Paper ↗</a> <a href="https://github.com/utkuumur/X2GNN">Code ↗</a>
+    </div>
+    <div class="summary" id="summary-x2gnn"><a class="zoom" href="images/x2gnn-fig3-annotated.png" aria-label="Enlarge the figure" data-caption="The circles mark the training depth of two iterations (construction and one refinement) on the blue curves. More steps at test time keep lowering the gap, here up to 256 iterations on RB250. Adapted from Figure 3 of X²GNN."><img alt="Search dynamics of X2GNN on RB250 graphs for Max Clique and Max Independent Set, with a ring at the training depth on the C = 2 curve." height="694" loading="lazy" src="images/x2gnn-fig3-annotated.png" width="1858"></a><p class="figcap">The circles mark the training depth of two iterations (construction and one refinement) on the blue curves. More steps at test time keep lowering the gap, here up to 256 iterations on RB250. Adapted from Figure 3 of X²GNN.</p><p>X²GNN solves graph optimization problems without labeled solutions. In training, it constructs a solution and refines it once. For each refinement, it takes its own predicted solution, randomly masks part of it, and feeds the result back through the same network.</p><p>This step can be repeated. On maximum independent set, we ran it for up to 1,024 iterations at test time, and it found better solutions on average with more iterations. The same model also handles graphs larger than those it was trained on.</p><p>With a fixed budget, exploring more candidates worked better for maximum clique. Spending more steps on refining candidates worked better for maximum independent set.</p></div>
+    <div class="tags"><span class="search">Search &amp; Optimization</span><span class="arch">Weight Sharing &amp; Looped Models</span></div>
+  </div>
+</article>
+<article class="paper" id="more" data-topics="arch nlp">
+  <a class="thumb" href="images/more-fig1.png" aria-label="Enlarge the MoRE figure" data-caption="Independent expert pools above, shared expert pools in MoRE below. Figure 1 of the paper."><img alt="Architecture comparison of standard Mixture of Experts (top), where each layer has its own expert pool, and Mixture of Reused Experts (MoRE, bottom), where adjacent layers share an expert pool while keeping per-layer routers and learnable depth embeddings." height="936" loading="lazy" src="images/more-fig1.png" width="1847"><span aria-hidden="true">⤢</span></a>
+  <div class="entry">
+    <p class="venue">COLM 2026</p>
+    <h3><a href="https://openreview.net/forum?id=M6l3jRDIV9">MoRE: Mixture of Reused Experts</a></h3>
+    <p class="by">E. S. Qiu*, <strong>U. U. Acikalin*</strong>, J. Lovelace, C. Belardi, A. B. Mulchandani, C. P. Gomes, K. Q. Weinberger.</p>
+    <p class="contribution">In a standard mixture-of-experts language model, each layer has its own experts. In MoRE, adjacent layers share one pool. Each layer keeps its own router, and a learned depth embedding tells the shared experts which layer they are in. I proposed the sharing scheme and the depth embeddings, built MoRE on Mixtral, and ran the first experiments, where it beat a standard MoE, a dense model and MoEUT. We then extended it to other backbones and larger scales.</p>
+    <div class="actions">
+      <button aria-expanded="false" aria-controls="summary-more" class="summary-toggle">Summary <span>+</span></button>
+      <a href="https://openreview.net/forum?id=M6l3jRDIV9">Paper ↗</a> <a href="https://arxiv.org/abs/2609.18176">arXiv ↗</a> <a href="https://github.com/EricQiu6/MoRE">Code ↗</a>
+    </div>
+    <div class="summary" id="summary-more"><a class="zoom" href="images/more-fig1.png" aria-label="Enlarge the figure" data-caption="Independent expert pools above, shared expert pools in MoRE below. Figure 1 of the paper."><img alt="Standard mixture of experts above and MoRE below, where adjacent layers share an expert pool." height="936" loading="lazy" src="images/more-fig1.png" width="1847"></a><p class="figcap">Independent expert pools above, shared expert pools in MoRE below. Figure 1 of the paper.</p><p>Sharing lets the model send a token to the same expert in two consecutive layers, which a standard mixture of experts cannot do. At 1.15B parameters, the average expert reuse rate across consecutive layers is 10.3%, about twice the 5.0% expected under uniform routing.</p><p>MoRE adds no expert parameters. The only changes are tying the expert weights of adjacent layers and adding one depth embedding per layer.</p><p>Which layers share matters. In an ablation at 114M parameters, sharing between adjacent layers lowered perplexity, while randomly paired layers stayed at the baseline. At matched parameters and compute, MoRE outperformed a DeepSeek-v3-style MoE and MoEUT at the three scales we tested, from 114M to 1.15B parameters.</p></div>
+    <div class="tags"><span class="arch">Weight Sharing &amp; Looped Models</span><span class="nlp">Language Models</span></div>
+  </div>
+</article>
+<article class="paper short" id="patents" data-topics="nlp">
+  
+  <div class="entry">
+    <p class="venue">Journal of Financial Economics · 2026</p>
+    <h3><a href="https://doi.org/10.1016/j.jfineco.2026.104306">Intellectual property protection lost and competition: An examination using large language models</a></h3>
+    <p class="by"><strong>U. U. Acikalin</strong>, T. Caskurlu, G. Hoberg, G. M. Phillips.</p>
+    
+    <div class="actions">
+      <button aria-expanded="false" aria-controls="summary-patents" class="summary-toggle">Summary <span>+</span></button>
+      <a href="https://doi.org/10.1016/j.jfineco.2026.104306">Paper ↗</a> <a href="https://www.nber.org/papers/w30671">NBER ↗</a>
+    </div>
+    <div class="summary" id="summary-patents"><p>I fine-tuned long-context language models to estimate the exposure of 643,000 patents to the Supreme Court’s <em>Alice</em> decision. We used those estimates to study how changes in patent protection affected competition between large and small firms.</p></div>
+    <div class="tags"><span class="nlp">Language Models</span></div>
+  </div>
+</article>
+<article class="paper short" id="reasoning" data-topics="science search">
+  
+  <div class="entry">
+    <p class="venue">AAAI 2026</p>
+    <h3><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39692">Unsupervised Combinatorial Probabilistic Reasoning: Probabilistic Coin Change Problem</a></h3>
+    <p class="by">Z. Qu, Y. Wang, U. U. Acikalin, et al.</p>
+    
+    <div class="actions">
+      <button aria-expanded="false" aria-controls="summary-reasoning" class="summary-toggle">Summary <span>+</span></button>
+      <a href="https://ojs.aaai.org/index.php/AAAI/article/view/39692">Paper ↗</a> 
+    </div>
+    <div class="summary" id="summary-reasoning"><p>What if each coin’s value is a probability distribution? We studied how to infer the composition of a collection of coins from the distribution of their total. The model learns by reconstructing the observed distribution. We applied it to inferring molecular formulas from mass spectra.</p></div>
+    <div class="tags"><span class="science">AI for Science</span><span class="search">Search &amp; Optimization</span></div>
+  </div>
 </article>
 </div>
-
-<div class="track-header spaced">
-<h3 class="track-title">Weight Reuse &amp; Test-Time Compute</h3>
-<p class="track-note">Parameter reuse, recurrent stability, and scaling beyond training depth and size</p>
-</div>
-<div class="featured-pair">
-<article class="featured-card primary">
-<p class="project-type">Weight-shared MoE · Language modeling</p>
-<h3>MoRE: Mixture of Reused Experts</h3>
-<div class="card-metrics">
-<div class="card-metric"><strong>~18×</strong><span>more routing combinations with no added expert parameters</span></div>
-<div class="card-metric"><strong>114M–1.15B</strong><span>beats DeepSeek-v3-style MoE &amp; MoEUT at matched params/FLOPs</span></div>
-</div>
-<p class="project-summary">Standard Mixture-of-Experts models isolate each layer to its own expert pool, forcing parameter count to grow linearly to expand routing choices. MoRE bridges standard MoEs and looped (Universal) Transformers: adjacent layers share one expert pool while keeping per-layer routers and lightweight depth embeddings so shared experts can distinguish layers.</p>
-<p class="project-summary">With minimal changes to standard MoE implementations, MoRE expands routing flexibility with no added expert parameters and consistently outperforms standard MoEs and MoEUT across scales at matched parameters and compute.</p>
-<div class="card-foot">
-<p class="project-status">Co-first author · COLM 2026 (accepted) · ICML 2026 Weight-Space Symmetries Workshop</p>
-<div class="project-links"><a href="https://openreview.net/forum?id=M6l3jRDIV9">Paper <span aria-hidden="true">↗</span></a><a href="https://arxiv.org/abs/2609.18176">arXiv <span aria-hidden="true">↗</span></a><a href="https://github.com/EricQiu6/MoRE">Code <span aria-hidden="true">↗</span></a></div>
-</div>
-</article>
-
-<article class="featured-card">
-<p class="project-type">Two-Level Looped GNN · Inference-Time Scaling</p>
-<h3>X²GNN: Exploration &amp; Exploitation</h3>
-<div class="card-metrics">
-<div class="card-metric"><strong>1.2% gap</strong><span>on 4× larger Max Clique graphs (prior neural: &gt;22%)</span></div>
-<div class="card-metric"><strong>10³ → 10⁶</strong><span>node generalization on regular-graph MIS</span></div>
-</div>
-<p class="project-summary">Depth-recurrent models can &ldquo;overthink&rdquo; when run past their training horizon. X²GNN is a two-level looped GNN for unsupervised combinatorial optimization: a 4-layer interleaved GIN/GAT block loops recurrently (2–4×) to build coupled solution pairs, while an outer loop stochastically masks and feeds previous outputs back through the same weights.</p>
-<p class="project-summary">Iterating stochastically in output space rather than over hidden states mitigates this (making the refinement deterministic raises the MIS gap from 0.43% to 4.97%). Trained on a single refinement step, it keeps improving with more inference loops, with a trade-off between parallel breadth and sequential depth, and generalizes to graphs orders of magnitude larger than those seen in training.</p>
-<div class="card-foot">
-<p class="project-status">First author · ICLR 2025</p>
-<div class="project-links"><a href="https://openreview.net/forum?id=vaJ4FObpXN">Paper <span aria-hidden="true">↗</span></a><a href="https://github.com/utkuumur/X2GNN">Code <span aria-hidden="true">↗</span></a></div>
-</div>
-</article>
-</div>
-
-<div class="other-work">
-<div>
-<p class="project-type">Applied LLMs · Financial economics · JFE 2026</p>
-<h3>Language models in financial economics</h3>
-<p>Fine-tuned long-context language models to score 643K patents for exposure to the Supreme Court's <em>Alice</em> decision, producing an empirical measure that shows large firms gaining and small firms losing after patent protection weakened.</p>
-<div class="project-links"><a href="https://doi.org/10.1016/j.jfineco.2026.104306">Paper <span aria-hidden="true">↗</span></a><a href="https://www.nber.org/papers/w30671">NBER <span aria-hidden="true">↗</span></a></div>
-</div>
-<div>
-<p class="project-type">Combinatorial reasoning · AAAI 2026</p>
-<h3>Unsupervised combinatorial probabilistic reasoning</h3>
-<p>A coin-change variant where each coin's value is a distribution, solved without supervision through a reconstruction loss and applied to inferring molecular formulas from mass spectra. I am a co-author.</p>
-<div class="project-links"><a href="https://ojs.aaai.org/index.php/AAAI/article/view/39692">Paper <span aria-hidden="true">↗</span></a></div>
-</div>
-</div>
+<details class="older"><summary>Earlier publications (11 papers, 2019–2025)</summary>
+<ol class="pubs"><li class="pub"><span class="pub-title">Does Public Procurement Promote Markets for New Technologies? Implications for Competition and Small Firms</span><span class="pub-authors">U. U. Acikalin, M. Kutlu, R. Palalic, B. K. O. Tas.</span><span class="pub-venue">Strategic Change, 2025.</span></li>
+<li class="pub" data-topics="search"><span class="pub-title">Models for test cost minimization in database migration</span><span class="pub-authors">B. Caskurlu, K. Subramani, U. U. Acikalin, A. Velasquez, P. Wojciechowski.</span><span class="pub-venue">INFORMS Journal on Computing 37(2):249-269, 2025.</span><span class="tags"><span class="search">Search &amp; Optimization</span></span></li>
+<li class="pub" data-topics="search"><span class="pub-title">Solving Secluded Path Problem by Heuristics and Local Search</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu, O. Abul.</span><span class="pub-venue">ACM AICONF 2024.</span><span class="tags"><span class="search">Search &amp; Optimization</span></span></li>
+<li class="pub" data-topics="search"><span class="pub-title">Security-aware database migration planning</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu, K. Subramani.</span><span class="pub-venue">Constraints 28(3):472-505, 2023.</span><span class="tags"><span class="search">Search &amp; Optimization</span></span></li>
+<li class="pub" data-topics="nlp"><span class="pub-title">How you describe procurement calls matters: Predicting outcome of public procurement using call descriptions</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, M. K. Gorgun, M. Kutlu, B. K. O. Tas.</span><span class="pub-venue">Natural Language Engineering, 2023.</span><span class="tags"><span class="nlp">Language Models</span></span></li>
+<li class="pub"><a class="pub-title" href="https://doi.org/10.55730/1300-0632.3934">On approximate Nash equilibria of the two-source connection game</a><span class="pub-authors">B. Caskurlu, U. U. Acikalin, F. E. Kizilkaya, O. Ekici.</span><span class="pub-venue">Turkish Journal of Electrical Engineering and Computer Sciences 30(6):2206-2220, 2022.</span></li>
+<li class="pub" data-topics="nlp"><a class="pub-title" href="https://arxiv.org/abs/2207.11497">Patent Search Using Triplet Networks Based Fine-Tuned SciBERT</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, M. Kutlu.</span><span class="pub-venue">ACM SIGIR Patent Text Mining and Semantic Technologies Workshop, 2022.</span><span class="tags"><span class="nlp">Language Models</span></span></li>
+<li class="pub" data-topics="search"><a class="pub-title" href="https://doi.org/10.1145/3520304.3529050">Multilevel memetic hypergraph partitioning with greedy recombination</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu.</span><span class="pub-venue">ACM GECCO Companion, 2022.</span><span class="tags"><span class="search">Search &amp; Optimization</span></span></li>
+<li class="pub" data-topics="search"><span class="pub-title">New Results on Test-Cost Minimization in Database Migration</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu, P. Wojciechowski, K. Subramani.</span><span class="pub-venue">ALGOCLOUD 2021.</span><span class="tags"><span class="search">Search &amp; Optimization</span></span></li>
+<li class="pub" data-topics="nlp"><span class="pub-title">Turkish Sentiment Analysis Using BERT</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Bardak, M. Kutlu.</span><span class="pub-venue">IEEE SIU, 2020.</span><span class="tags"><span class="nlp">Language Models</span></span></li>
+<li class="pub" data-topics="search"><span class="pub-title">Security-Aware Database Migration Planning</span><span class="pub-authors">K. Subramani, B. Caskurlu, U. U. Acikalin.</span><span class="pub-venue">ALGOCLOUD 2019.</span><span class="tags"><span class="search">Search &amp; Optimization</span></span></li></ol>
+</details>
 </section>
-
-<section aria-labelledby="publications-title" class="section" id="publications">
-<div class="section-heading"><h2 id="publications-title">Selected publications</h2><a href="https://scholar.google.com/citations?user=acAG2w4AAAAJ&amp;hl=en">Google Scholar <span aria-hidden="true">↗</span></a></div>
-<p class="pub-note">* Equal contribution. Preprints and workshop papers are labeled explicitly.</p>
-<ol class="pubs">
-<li class="pub"><a class="pub-title" href="https://openreview.net/forum?id=M6l3jRDIV9">MoRE: Mixture of Reused Experts.</a><span class="pub-authors">E. S. Qiu*, <strong>U. U. Acikalin*</strong>, J. Lovelace, C. Belardi, A. B. Mulchandani, C. P. Gomes, K. Q. Weinberger.</span><span class="pub-venue">COLM 2026, accepted. Earlier version: ICML 2026 Weight-Space Symmetries Workshop.</span></li>
-<li class="pub"><a class="pub-title" href="https://arxiv.org/abs/2610.23617">GEMS: Molecular Structure Elucidation as Learned Search over Isomer Graphs.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, Y. Wang, G. J. Gouveia, T. Schwertfeger, F. C. Schroeder, C. P. Gomes.</span><span class="pub-venue">arXiv 2026; under review at ICLR 2027. Earlier version: <a href="https://openreview.net/forum?id=Ic5qOZ6xur">ICML 2026 workshops</a>, GenBio spotlight; AI4Physics poster.</span></li>
-<li class="pub"><a class="pub-title" href="https://doi.org/10.64898/2026.08.05.743095">Charting the small-molecule universe from mass spectra with neuro-symbolic AI.</a><span class="pub-authors"><strong>U. U. Acikalin*</strong>, D. Feng*, A. M. Ferber*, G. J. Gouveia*, et al.</span><span class="pub-venue">bioRxiv 2026; under review at Nature.</span></li>
-<li class="pub"><a class="pub-title" href="https://openreview.net/forum?id=vaJ4FObpXN">Learning to Explore and Exploit with GNNs for Unsupervised Combinatorial Optimization.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, A. M. Ferber, C. P. Gomes.</span><span class="pub-venue">ICLR 2025.</span></li>
-<li class="pub"><a class="pub-title" href="https://doi.org/10.1016/j.jfineco.2026.104306">Intellectual property protection lost and competition: An examination using large language models.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, T. Caskurlu, G. Hoberg, G. M. Phillips.</span><span class="pub-venue">Journal of Financial Economics 182:104306, 2026.</span></li>
-<li class="pub"><a class="pub-title" href="https://ojs.aaai.org/index.php/AAAI/article/view/39692">Unsupervised Combinatorial Probabilistic Reasoning: Probabilistic Coin Change Problem.</a><span class="pub-authors">Z. Qu, Y. Wang, <strong>U. U. Acikalin</strong>, et al.</span><span class="pub-venue">AAAI 2026.</span></li>
-</ol>
-<details class="preview-older"><summary>Earlier publications (11 papers, 2019–2025)</summary><ol class="pubs"><li class="pub"><span class="pub-title">Does Public Procurement Promote Markets for New Technologies? Implications for Competition and Small Firms.</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, M. Kutlu, R. Palalic, B. K. O. Tas.</span><span class="pub-venue">Strategic Change, 2025.</span></li>
-<li class="pub"><span class="pub-title">Models for test cost minimization in database migration.</span><span class="pub-authors">B. Caskurlu, K. Subramani, <strong>U. U. Acikalin</strong>, A. Velasquez, P. Wojciechowski.</span><span class="pub-venue">INFORMS Journal on Computing 37(2):249-269, 2025.</span></li>
-<li class="pub"><span class="pub-title">Solving Secluded Path Problem by Heuristics and Local Search.</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu, O. Abul.</span><span class="pub-venue">ACM AICONF 2024.</span></li>
-<li class="pub"><span class="pub-title">Security-aware database migration planning.</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu, K. Subramani.</span><span class="pub-venue">Constraints 28(3):472-505, 2023.</span></li>
-<li class="pub"><span class="pub-title">How you describe procurement calls matters: Predicting outcome of public procurement using call descriptions.</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, M. K. Gorgun, M. Kutlu, B. K. O. Tas.</span><span class="pub-venue">Natural Language Engineering, 2023.</span></li>
-<li class="pub"><a class="pub-title" href="https://doi.org/10.55730/1300-0632.3934">On approximate Nash equilibria of the two-source connection game.</a><span class="pub-authors">B. Caskurlu, <strong>U. U. Acikalin</strong>, F. E. Kizilkaya, O. Ekici.</span><span class="pub-venue">Turkish Journal of Electrical Engineering and Computer Sciences 30(6):2206-2220, 2022.</span></li>
-<li class="pub"><a class="pub-title" href="https://arxiv.org/abs/2207.11497">Patent Search Using Triplet Networks Based Fine-Tuned SciBERT.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, M. Kutlu.</span><span class="pub-venue">ACM SIGIR Patent Text Mining and Semantic Technologies Workshop, 2022.</span></li>
-<li class="pub"><a class="pub-title" href="https://doi.org/10.1145/3520304.3529050">Multilevel memetic hypergraph partitioning with greedy recombination.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu.</span><span class="pub-venue">ACM GECCO Companion, 2022.</span></li>
-<li class="pub"><span class="pub-title">New Results on Test-Cost Minimization in Database Migration.</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Caskurlu, P. Wojciechowski, K. Subramani.</span><span class="pub-venue">ALGOCLOUD 2021.</span></li>
-<li class="pub"><span class="pub-title">Turkish Sentiment Analysis Using BERT.</span><span class="pub-authors"><strong>U. U. Acikalin</strong>, B. Bardak, M. Kutlu.</span><span class="pub-venue">IEEE SIU, 2020.</span></li>
-<li class="pub"><span class="pub-title">Security-Aware Database Migration Planning.</span><span class="pub-authors">K. Subramani, B. Caskurlu, <strong>U. U. Acikalin</strong>.</span><span class="pub-venue">ALGOCLOUD 2019.</span></li></ol></details>
+<section id="background"><h2>Background</h2>
+<p>Before Cornell, I earned my M.S. and B.S. in Computer Engineering at TOBB University of Economics and Technology in Ankara, Turkey. I worked on combinatorial optimization, including hypergraph partitioning and database migration, and on natural language processing for patents and public procurement.</p>
+<p><strong>Talks.</strong> I’m invited to present GEMS at the Prague bioML Symposium at IOCB Prague in August 2027. I presented GEMS and MoRE at ICML 2026 workshops in Seoul, including a GenBio spotlight, and X²GNN at ICLR 2025 in Singapore.</p>
+<p><strong>Press.</strong> The <a href="https://btiscience.org/new-ai-tool-maps-the-hidden-universe-of-small-molecules/">Boyce Thompson Institute</a> covered AIMe and the molecules our collaborators identified with it.</p>
+<p><strong>Service.</strong> I’ve reviewed for NeurIPS, ICLR, AAAI, the ICML GenBio Workshop and <em>IEEE Transactions on Circuits and Systems I</em>.</p>
+<p><strong>Teaching.</strong> I’ve been a teaching assistant for courses in programming, algorithm design and analysis, social networks and combinatorics.</p>
 </section>
-
-<section aria-labelledby="about-title" class="section about" id="about">
-<div class="about-grid">
-<div>
-<h2 id="about-title">Background</h2>
-<p>At Cornell, I work with Carla P. Gomes and collaborate with Frank Schroeder's chemistry group. Working directly with experimental scientists keeps our methods grounded in real discovery, as in AIMe, where our system helped elucidate previously unreported microbiota-dependent polyamines confirmed by chemical synthesis.</p>
-<p>Before Cornell, I earned my M.S. and B.S. in Computer Engineering at TOBB University of Economics and Technology in Ankara, Turkey, working on combinatorial optimization and on NLP for patents and public procurement.</p>
-<p>Those threads carried directly into my Ph.D.: combinatorial search evolved into looped GNNs (X²GNN), reused-expert language models (MoRE), and learned molecular graph search (GEMS); patent NLP evolved into our Journal of Financial Economics paper using language models fine-tuned on 643K patents.</p>
-<p><strong>Résumés:</strong> <a href="Utku_Acikalin_Resume_2027_ML.pdf">ML &amp; LLMs (PDF)</a> · <a href="Utku_Acikalin_Resume_2027_ML.html">HTML</a> &nbsp;|&nbsp; <a href="Utku_Acikalin_Resume_2027.pdf">AI for Science (PDF)</a> · <a href="Utku_Acikalin_Resume_2027.html">HTML</a></p>
-</div>
-<div>
-<p class="eyebrow">Education</p>
-<ul class="education-list">
-<li><strong>Cornell University</strong><span>Ph.D. in Computer Science</span><span>Advisor: Carla P. Gomes</span><span class="degree-date">2023 - present</span></li>
-<li><strong>TOBB University of Economics and Technology</strong><span>M.S. in Computer Engineering · GPA 4.00/4.00</span><span class="degree-date">2019 - 2022</span></li>
-<li><strong>TOBB University of Economics and Technology</strong><span>B.S. in Computer Engineering · GPA 3.74/4.00</span><span class="degree-date">2015 - 2019</span></li>
-</ul>
-</div>
-</div>
-</section>
-<section aria-labelledby="contact-title" class="contact-section" id="contact"><div><h2 id="contact-title">Research &amp; collaboration</h2><p>Interested in looped &amp; efficient ML architectures, test-time compute, molecular ML, and AI for science.</p></div><a href="mailto:uuacikalin@gmail.com">uuacikalin@gmail.com <span aria-hidden="true">↗</span></a></section>
+<footer><span>Utku Umur Acikalin · Ithaca, NY</span><a href="#top">Back to top ↑</a></footer>
 </main>
-<footer class="site-footer"><div class="wrap footer-inner"><span>Utku Umur Acikalin · Cornell University · Ithaca, NY</span><span>Updated November 2026 · <a href="https://github.com/utkuumur">GitHub</a></span></div></footer>
-</body>
-</html>
+<dialog id="figure" aria-label="Enlarged research figure"><div class="dialog-head"><strong id="figtitle"></strong><button id="close" aria-label="Close figure">Close ×</button></div><figure><img alt=""><figcaption></figcaption></figure></dialog>
+<script>(()=>{
+const one=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)];
+const papers=all('.paper'), filters=all('[data-filter]');
+const older=all('.older .pub'), olderBox=one('.older'), olderSum=one('.older summary'), olderText=olderSum.textContent;
+function fold(btn,open){
+  document.getElementById(btn.getAttribute('aria-controls')).hidden=!open;
+  btn.closest('.paper').classList.toggle('open',open);
+  btn.setAttribute('aria-expanded',String(open));
+  btn.querySelector('span').textContent=open?'−':'+';
+}
+for(const btn of all('.summary-toggle')){
+  fold(btn,false);
+  btn.addEventListener('click',()=>fold(btn,btn.getAttribute('aria-expanded')!=='true'));
+}
+document.documentElement.classList.add('js');
+function select(topic){
+  let n=0;
+  for(const p of papers){
+    p.hidden=topic!=='all'&&!p.dataset.topics.split(' ').includes(topic);
+    if(!p.hidden)n++;
+  }
+  let m=0;
+  for(const p of older){
+    p.hidden=topic!=='all'&&!(p.dataset.topics||'').split(' ').includes(topic);
+    if(!p.hidden)m++;
+  }
+  olderBox.hidden=m===0;
+  if(topic!=='all'&&m)olderBox.open=true;
+  if(topic==='all')olderBox.open=false;
+  olderSum.textContent=topic==='all'?olderText:'Earlier publications ('+m+' of '+older.length+')';
+  filters.forEach(f=>f.setAttribute('aria-pressed',String(f.dataset.filter===topic)));
+  one('#tally').textContent=n+' selected '+(n===1?'paper':'papers');
+}
+for(const f of filters) f.addEventListener('click',()=>select(f.dataset.filter));
+for(const a of all('a[href="#publications"]'))a.addEventListener('click',()=>select(a.dataset.topic||'all'));
+one('.toolbar').hidden=false;
+select('all');
+function reveal(id){
+ const p=document.getElementById(id);
+ if(!p||!p.matches('.paper'))return;
+ if(p.hidden)select('all');
+ fold(p.querySelector('.summary-toggle'),true);
+}
+for(const a of all('[data-paper]')) a.addEventListener('click',()=>reveal(a.dataset.paper));
+window.addEventListener('hashchange',()=>reveal(location.hash.slice(1)));
+reveal(location.hash.slice(1));
+const d=one('#figure');
+if(typeof d.showModal==='function'){
+for(const a of all('.thumb,.zoom'))a.addEventListener('click',e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();const img=d.querySelector('img');
+ img.src=a.href;img.alt=a.querySelector('img').alt;
+ d.querySelector('figcaption').textContent=a.dataset.caption;
+ one('#figtitle').textContent=a.closest('article').querySelector('h3').textContent.split(/ · |: /)[0];
+ d.showModal();
+});
+one('#close').addEventListener('click',()=>d.close());
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+}
+})();
+</script>
+</body></html>

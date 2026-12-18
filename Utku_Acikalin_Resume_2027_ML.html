@@ -93,10 +93,11 @@ li { padding-left:1px; margin:2.2px 0; }
 <div class="row research-role"><p><strong>Ph.D. Researcher · Cornell University, Gomes Lab</strong> · with the Schroeder Lab (chemistry)</p><span class="date">2023 - present</span></div>
 <div class="project">
 <h3>MoRE: Mixture of Reused Experts</h3>
-<p class="project-meta">Co-first author · COLM 2026 (accepted) · ICML 2026 Weight-Space Symmetries Workshop · <a href="https://arxiv.org/abs/2609.18176">arXiv</a> · <a href="https://github.com/EricQiu6/MoRE">Code</a></p>
+<p class="project-meta">Co-first author · COLM 2026 · ICML 2026 Weight-Space Symmetries Workshop · <a href="https://arxiv.org/abs/2609.18176">arXiv</a> · <a href="https://github.com/EricQiu6/MoRE">Code</a></p>
 <ul>
-<li>Co-designed a hybrid between standard MoEs and looped (Universal) Transformers: adjacent layers share one expert pool with per-layer routers and learnable depth embeddings, giving <strong>~18x more routing choices with no added expert parameters</strong>.</li>
-<li>Outperformed a DeepSeek-v3-style MoE and MoEUT across <strong>114M–1.15B parameters</strong> at matched parameters and FLOPs, requiring minimal changes to standard MoE pipelines.</li>
+<li>Proposed sharing expert pools across adjacent layers with per-layer routers and learnable depth embeddings, a hybrid between standard MoEs and looped (Universal) Transformers <strong>with no added expert parameters</strong>. Built it on Mixtral and showed it beats a standard MoE, a dense model and MoEUT.</li>
+<li>Extended with co-authors to Qwen3 and DeepSeek-v3-style backbones. On the latter, it outperformed the standard MoE and MoEUT across <strong>114M–1.15B parameters</strong> at matched parameters and FLOPs.</li>
+<li>At 1.15B, the average expert reuse rate across consecutive layers is <strong>10.3%</strong>, about twice the 5.0% expected under uniform routing.</li>
 </ul>
 </div>
 <div class="project">
@@ -104,23 +105,23 @@ li { padding-left:1px; margin:2.2px 0; }
 <p class="project-meta">First author · ICLR 2025 · <a href="https://openreview.net/forum?id=vaJ4FObpXN">Paper</a> · <a href="https://github.com/utkuumur/X2GNN">Code</a></p>
 <ul>
 <li>Built a two-level looped GNN (4-layer recurrent inner GIN/GAT block + outer stochastic output-space refinement loop) that mitigates recurrent &ldquo;overthinking&rdquo;: making the refinement deterministic raises the MIS gap from <strong>0.43% to 4.97%</strong>.</li>
-<li>Trained on a single refinement step, yet keeps improving with more inference loops, and exposes an explicit parallel-breadth (<em>C</em>) vs. sequential-depth (<em>T</em>) test-time compute trade-off across graph geometries.</li>
+<li>Trained on a single refinement step, yet finds better solutions on average with more inference loops, and exposes an explicit parallel-breadth (<em>C</em>) vs. sequential-depth (<em>T</em>) test-time compute trade-off across graph geometries.</li>
 <li>Strong size and OOD generalization: <strong>1.2% from optimal</strong> on large Max Clique graphs 4x larger than training (prior neural: &gt;22%), and generalizes from 10³-node training graphs to <strong>10⁶ nodes</strong> on regular-graph MIS.</li>
 </ul>
 </div>
 <div class="project">
 <h3>GEMS: learned iterative search over molecular isomer graphs</h3>
-<p class="project-meta">First author · under review at ICLR 2027 · ICML 2026 workshops: GenBio (spotlight), AI4Physics · <a href="https://arxiv.org/abs/2610.23617">arXiv</a></p>
+<p class="project-meta">First author · ICLR 2027 · ICML 2026 workshops: GenBio (spotlight), AI4Physics · <a href="https://arxiv.org/abs/2610.23617">arXiv</a></p>
 <ul>
 <li>Formulated structure elucidation as learned discrete search over formula- and valence-preserving bond edits; a single forward pass scores all valid edits from spectrum-predicted fingerprints, with shortest-path supervision enabling large-scale structural pretraining.</li>
-<li>Reached <strong>29.6% Hit@1 on NPLIB1 and 30.2% on MassSpecGym</strong> (target excluded from initialization), outperforming FRIGID on NPLIB1 in ~3.3 min vs. 26.2 h.</li>
+<li>Outperformed all evaluated baselines in <strong>Hit@1 and Hit@10</strong> on NPLIB1 and MassSpecGym with the target excluded from initialization. On NPLIB1, GEMS ran <strong>hundreds of times faster than FRIGID</strong>.</li>
 </ul>
 </div>
 <div class="project">
 <h3>AIMe &amp; MS²KOSMOS: neuro-symbolic modeling &amp; 100M+-scale retrieval</h3>
 <p class="project-meta">Co-first author · bioRxiv 2026, under review at Nature · <a href="https://doi.org/10.64898/2026.08.05.743095">Preprint</a> · <a href="https://www.cs.cornell.edu/gomes/udiscoverit/kosmos/search.html">Public system</a></p>
 <ul>
-<li>Co-designed <strong>AIMe</strong>, a neuro-symbolic MS/MS predictor (<strong>0.83 cosine on NIST</strong> vs. 0.75 strongest baseline), and built CPU/GPU retrieval over <strong>105M structures and 800M+ spectra</strong> with few-second interactive queries and synthesis-validated discoveries.</li>
+<li>Co-designed <strong>AIMe</strong>, a neuro-symbolic MS/MS predictor (<strong>0.83 cosine on NIST</strong>), and built the search index and retrieval over <strong>105M structures and 800M+ spectra</strong> with few-second interactive queries and synthesis-validated discoveries.</li>
 </ul>
 </div>
 </section>
@@ -132,12 +133,12 @@ li { padding-left:1px; margin:2.2px 0; }
 <h2 id="publications">Selected publications &amp; preprints</h2>
 <p class="pub-note">* Equal contribution.</p>
 <ol class="pubs">
-<li class="pub"><a class="pub-title" href="https://openreview.net/forum?id=M6l3jRDIV9">MoRE: Mixture of Reused Experts.</a><span class="pub-authors">E. S. Qiu*, <strong>U. U. Acikalin*</strong>, J. Lovelace, C. Belardi, A. B. Mulchandani, C. P. Gomes, K. Q. Weinberger.</span><span class="pub-venue">COLM 2026, accepted. Earlier version: ICML 2026 Weight-Space Symmetries Workshop.</span></li>
-<li class="pub"><a class="pub-title" href="https://arxiv.org/abs/2610.23617">GEMS: Molecular Structure Elucidation as Learned Search over Isomer Graphs.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, Y. Wang, G. J. Gouveia, T. Schwertfeger, F. C. Schroeder, C. P. Gomes.</span><span class="pub-venue">arXiv 2026; under review at ICLR 2027. Earlier version: <a href="https://openreview.net/forum?id=Ic5qOZ6xur">ICML 2026 workshops, GenBio (spotlight) and AI4Physics</a>.</span></li>
+<li class="pub"><a class="pub-title" href="https://openreview.net/forum?id=M6l3jRDIV9">MoRE: Mixture of Reused Experts.</a><span class="pub-authors">E. S. Qiu*, <strong>U. U. Acikalin*</strong>, J. Lovelace, C. Belardi, A. B. Mulchandani, C. P. Gomes, K. Q. Weinberger.</span><span class="pub-venue">COLM 2026. Earlier version: ICML 2026 Weight-Space Symmetries Workshop.</span></li>
+<li class="pub"><a class="pub-title" href="https://arxiv.org/abs/2610.23617">GEMS: Molecular Structure Elucidation as Learned Search over Isomer Graphs.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, Y. Wang, G. J. Gouveia, T. Schwertfeger, F. C. Schroeder, C. P. Gomes.</span><span class="pub-venue">ICLR 2027. Earlier version: <a href="https://openreview.net/forum?id=Ic5qOZ6xur">ICML 2026 workshops, GenBio (spotlight) and AI4Physics</a>.</span></li>
 <li class="pub"><a class="pub-title" href="https://doi.org/10.64898/2026.08.05.743095">Charting the small-molecule universe from mass spectra with neuro-symbolic AI.</a><span class="pub-authors"><strong>U. U. Acikalin*</strong>, D. Feng*, A. M. Ferber*, G. J. Gouveia*, et al.</span><span class="pub-venue">bioRxiv 2026; under review at Nature.</span></li>
 <li class="pub"><a class="pub-title" href="https://openreview.net/forum?id=vaJ4FObpXN">Learning to Explore and Exploit with GNNs for Unsupervised Combinatorial Optimization.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, A. M. Ferber, C. P. Gomes.</span><span class="pub-venue">ICLR 2025.</span></li>
 <li class="pub"><a class="pub-title" href="https://doi.org/10.1016/j.jfineco.2026.104306">Intellectual property protection lost and competition: An examination using large language models.</a><span class="pub-authors"><strong>U. U. Acikalin</strong>, T. Caskurlu, G. Hoberg, G. M. Phillips.</span><span class="pub-venue">Journal of Financial Economics 182:104306, 2026.</span></li>
-<li class="pub"><a class="pub-title" href="https://ojs.aaai.org/index.php/AAAI/article/view/39692">Unsupervised Combinatorial Probabilistic Reasoning: Probabilistic Coin Change Problem.</a><span class="pub-authors">Z. Qu, Y. Wang, <strong>U. U. Acikalin</strong>, et al.</span><span class="pub-venue">AAAI 2026.</span></li>
+<li class="pub"><a class="pub-title" href="https://ojs.aaai.org/index.php/AAAI/article/view/39692">Unsupervised Combinatorial Probabilistic Reasoning: Probabilistic Coin Change Problem.</a><span class="pub-authors">Z. Qu, Y. Wang, U. U. Acikalin, et al.</span><span class="pub-venue">AAAI 2026.</span></li>
 </ol>
 <p class="earlier"><strong>Earlier work (11 papers, 2019 - 2025):</strong> combinatorial optimization (INFORMS Journal on Computing, Constraints, GECCO), algorithmic game theory, NLP (Natural Language Engineering, SIGIR PatentSemTech workshop), and economics. Full list at <a href="https://utkuumur.github.io/#publications">utkuumur.github.io</a>.</p>
 </section>
@@ -146,11 +147,11 @@ li { padding-left:1px; margin:2.2px 0; }
 <p class="skill"><strong>Machine learning:</strong> PyTorch, Hugging Face Transformers, scikit-learn; mixture-of-experts and looped transformers, graph neural networks, test-time compute &amp; learned search policies, LLM fine-tuning and extraction.</p>
 <p class="skill"><strong>Systems, optimization &amp; HPC:</strong> CPU/GPU similarity search at 100M+ scale, MPI, AWS; integer programming (Gurobi, CPLEX), OR-Tools, A* and heuristic search.</p>
 <p class="skill"><strong>Languages:</strong> Python, C++, CUDA, Java, JavaScript.</p>
-<p class="skill"><strong>Molecular ML:</strong> RDKit; MS/MS spectrum prediction and retrieval, fragmentation modeling, molecular fingerprints (Morgan, MIST), isomer-graph search; NIST20, MassSpecGym, NPLIB1, CASMI, GNPS.</p>
+<p class="skill"><strong>Molecular ML:</strong> RDKit; MS/MS spectrum prediction and retrieval, fragmentation modeling, Morgan fingerprints, isomer-graph search; NIST20, MassSpecGym, NPLIB1, CASMI, GNPS.</p>
 </section>
 <section aria-labelledby="service">
 <h2 id="service">Presentations, service &amp; teaching</h2>
-<p class="service"><strong>ICML 2026, Seoul:</strong> GEMS at GenBio (spotlight) and AI4Physics; MoRE at Weight-Space Symmetries.<br><strong>ICLR 2025, Singapore:</strong> X²GNN.</p>
+<p class="service"><strong>Prague bioML Symposium, IOCB Prague, Aug 2027:</strong> invited talk on GEMS.<br><strong>ICML 2026, Seoul:</strong> GEMS at GenBio (spotlight) and AI4Physics; MoRE at Weight-Space Symmetries.<br><strong>ICLR 2025, Singapore:</strong> X²GNN.</p>
 <p class="service"><strong>Reviewer:</strong> NeurIPS, ICLR, AAAI; ICML 2026 GenBio Workshop; IEEE Transactions on Circuits and Systems I.</p>
 <p class="service"><strong>Teaching assistant:</strong> Introduction to Computer Programming; Design and Analysis of Algorithms; Social Networks; Combinatorics.</p>
 </section>
